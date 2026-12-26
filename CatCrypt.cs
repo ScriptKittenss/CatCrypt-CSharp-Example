@@ -2,7 +2,7 @@
 //  CatCrypt SDK  —  CatCrypt.cs
 //  Drop into any C# .NET 8 Windows project.
 //  Requires NuGet: System.Management
-//  Docs: https://auth.script-kittens.com  →  Documentation → SDKs
+//  Docs: https://catcrypt.cv  →  Documentation → SDKs
 // ============================================================
 
 using System;
@@ -19,7 +19,7 @@ namespace CatCryptExample
     public class CatCrypt
     {
         // ── Server ──────────────────────────────────────────────────────────
-        private const string BASE = "https://auth.script-kittens.com";
+        private const string BASE = "https://catcrypt.cv";
 
         // ── Fields ──────────────────────────────────────────────────────────
         private readonly string      _appId;
@@ -41,7 +41,7 @@ namespace CatCryptExample
         }
 
         // ── HWID — disk serial hashed with SHA256 (first 32 hex chars) ───────
-        // Matches the Python and C++ SDKs: same machine => same HWID on all SDKs.
+        // The Python SDK gives the same HWID on the same PC. The C++ SDK gives another one.
         public static string GetHWID()
         {
             string raw = "";

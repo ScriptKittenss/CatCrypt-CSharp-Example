@@ -45,7 +45,7 @@ namespace CatCryptExample
                 var lbl = new Label
                 {
                     Text      = $"⚠  {name} requires a paid plan.\n\n" +
-                                "Buy a key at discord.gg/tWwUSPh5GT",
+                                "Buy a key at discord.gg/wYZeuJQNCy",
                     ForeColor = System.Drawing.Color.FromArgb(200, 155, 55),
                     Font      = new System.Drawing.Font("Segoe UI", 10.5f),
                     Location  = new System.Drawing.Point(12, 16),
