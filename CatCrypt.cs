@@ -172,7 +172,7 @@ namespace CatCryptExample
         // values (version checks, announcements, download URLs...).
         public async Task<string?> GetVar(string name)
         {
-            var r = await Post("/sdk/variable", new { appId = _appId, name });
+            var r = await Post("/sdk/variable", new { appId = _appId, name, apiKey = User is JsonElement u ? Prop(u, "apiKey") : "" });
             return Prop(r, "value", "") is string v && v != "" ? v : null;
         }
 
