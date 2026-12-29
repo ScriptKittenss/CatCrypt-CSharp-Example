@@ -53,10 +53,10 @@ if (auth.IsPaid())
 | `Register(username, password, email = "", licenseKey = "")` | Create an account. `licenseKey` is optional. |
 | `Redeem(username, licenseKey)` | Apply a license key to an existing account. |
 | `Validate()` | Heartbeat — call every few minutes. Kicks banned/expired users, syncs plan changes. Needs a login first. |
-| `GetVar(name)` | Read a runtime variable (dashboard → Settings → Variables). Returns the value or `null`. Choose who can read each one there. Values for signed-in or paying users need a login first. |
-| `DownloadFile(fileId, savePath)` | Download a file from the Runtime Vault (dashboard → Files). Returns `true` on success. Needs a login first. |
+| `GetVar(name)` | Read a runtime variable (dashboard → Settings → Variables). Returns the value or `null`. |
+| `DownloadFile(fileId, savePath)` | Download a file from Private downloads (Runtime Vault) (dashboard → Files). Returns `true` on success. Needs a login first. |
 | `IsPaid()` | `true` when the plan isn't `free` (starter, pro, …). |
-| `GetHWID()` | The machine HWID (SHA256, 32 hex chars). The Python SDK gives the same one on the same PC. The C++ SDK gives another one. |
+| `GetHWID()` | The machine HWID (SHA256, 32 hex chars). Same machine gives the same HWID in the Python and C++ SDKs. |
 | `GetUsername()` / `GetPlan()` / `GetExpires()` | Shortcuts into `User`. |
 
 ## Notes
