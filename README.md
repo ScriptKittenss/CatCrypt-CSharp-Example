@@ -56,7 +56,7 @@ if (auth.IsPaid())
 | `GetVar(name)` | Read a runtime variable (dashboard → Settings → Variables). Returns the value or `null`. |
 | `DownloadFile(fileId, savePath)` | Download a file from Private downloads (Runtime Vault) (dashboard → Files). Returns `true` on success. Needs a login first. |
 | `IsPaid()` | `true` when the plan isn't `free` (starter, pro, …). |
-| `GetHWID()` | The machine HWID (SHA256, 32 hex chars). Same machine gives the same HWID in the Python and C++ SDKs. |
+| `GetHWID()` | The machine HWID (SHA256, 32 hex chars). C# and Python read the disk serial and agree; the C++ SDK reads the volume serial, so its HWID differs on the same PC. Use one SDK per app, or reset the PC lock when switching. |
 | `GetUsername()` / `GetPlan()` / `GetExpires()` | Shortcuts into `User`. |
 
 ## Notes
