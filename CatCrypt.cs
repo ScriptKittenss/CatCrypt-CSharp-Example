@@ -73,12 +73,12 @@ namespace CatCryptExample
                 using var cts = new System.Threading.CancellationTokenSource(TimeSpan.FromSeconds(15));
                 var res     = await _http.PostAsync(BASE + endpoint, content, cts.Token);
                 var raw     = await res.Content.ReadAsStringAsync();
-                return JsonDocument.Parse(raw).RootElement;
+                return JsonDocument.Parse(raw).RootElement.Clone();
             }
             catch (Exception ex)
             {
-                var err = $"{{\"ok\":false,\"message\":\"Connection error: {ex.Message}\"}}";
-                return JsonDocument.Parse(err).RootElement;
+                var err = JsonSerializer.Serialize(new { ok = false, message = $"Connection error: {ex.Message}" });
+                return JsonDocument.Parse(err).RootElement.Clone();
             }
         }
 
@@ -103,7 +103,7 @@ namespace CatCryptExample
             });
 
             if (r.ValueKind == JsonValueKind.Object
-                && r.TryGetProperty("ok", out var ok) && ok.GetBoolean()
+                && r.TryGetProperty("ok", out var ok) && ok.ValueKind == JsonValueKind.True
                 && r.TryGetProperty("user", out var user))
             {
                 User = user;
@@ -139,7 +139,7 @@ namespace CatCryptExample
             if (string.IsNullOrEmpty(apiKey))
             {
                 var err = "{\"ok\":false,\"message\":\"Not logged in — call Login() first.\"}";
-                return JsonDocument.Parse(err).RootElement;
+                return JsonDocument.Parse(err).RootElement.Clone();
             }
             var r = await Post("/sdk/validate", new
             {
@@ -148,7 +148,7 @@ namespace CatCryptExample
                 hwid   = _hwid
             });
             if (r.ValueKind == JsonValueKind.Object
-                && r.TryGetProperty("ok", out var ok) && ok.GetBoolean()
+                && r.TryGetProperty("ok", out var ok) && ok.ValueKind == JsonValueKind.True
                 && User is JsonElement user
                 && user.ValueKind == JsonValueKind.Object)
             {
@@ -162,7 +162,7 @@ namespace CatCryptExample
                 var rebuilt = "{" + string.Join(",",
                     System.Linq.Enumerable.Select(dict,
                         kv => $"\"{kv.Key}\":{kv.Value.GetRawText()}")) + "}";
-                User = JsonDocument.Parse(rebuilt).RootElement;
+                User = JsonDocument.Parse(rebuilt).RootElement.Clone();
             }
             return r;
         }
